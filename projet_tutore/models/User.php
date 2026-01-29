@@ -49,11 +49,13 @@ class User extends ActiveRecord implements IdentityInterface
     public function rules()
     {
         return [
-            [['username', 'email', 'password_hash'], 'required'],
+            [['username', 'email', 'role'], 'required'],
             [['username', 'email'], 'string', 'max' => 255],
             [['email'], 'email'],
             [['role'], 'string', 'max' => 50],
             [['username', 'email'], 'unique'],
+            [['password_hash'], 'required', 'on' => 'create'], // Requis seulement à la création
+            [['password_hash'], 'safe'], // Le mot de passe sera géré séparément
         ];
     }
 

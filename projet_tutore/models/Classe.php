@@ -67,4 +67,28 @@ class Classe extends ActiveRecord
     {
         return $this->hasMany(MatiereClasse::class, ['classe_id' => 'id']);
     }
+
+    /**
+     * Relation avec Preinscription
+     */
+    public function getPreinscriptions()
+    {
+        return $this->hasMany(Preinscription::class, ['classe_id' => 'id']);
+    }
+
+    /**
+     * Relation avec Inscription
+     */
+    public function getInscriptions()
+    {
+        return $this->hasMany(Inscription::class, ['classe_id' => 'id']);
+    }
+
+    /**
+     * Relation avec EmploiDuTemps
+     */
+    public function getEmploiDuTemps()
+    {
+        return $this->hasMany(EmploiDuTemps::class, ['classe_id' => 'id']);
+    }
 }

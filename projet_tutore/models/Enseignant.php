@@ -93,4 +93,12 @@ class Enseignant extends ActiveRecord
     {
         return $this->prenom . ' ' . $this->nom;
     }
+
+    /**
+     * Relation avec EmploiDuTemps
+     */
+    public function getEmploiDuTemps()
+    {
+        return $this->hasMany(EmploiDuTemps::class, ['enseignant_id' => 'id']);
+    }
 }

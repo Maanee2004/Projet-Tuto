@@ -35,4 +35,13 @@ $this->params['breadcrumbs'][] = $this->title;
         </div>
 
     <?php ActiveForm::end(); ?>
+    
+    <div class="mt-4">
+        <hr>
+        <p class="text-center">Vous n'avez pas encore de compte ?</p>
+        <div class="text-center">
+            <?= Html::a('Préinscrire en tant qu\'étudiant', ['site/preinscrire', 'type' => 'etudiant'], ['class' => 'btn btn-success']) ?>
+            <?= Html::a('Préinscrire en tant qu\'enseignant', ['site/preinscrire', 'type' => 'enseignant'], ['class' => 'btn btn-info']) ?>
+        </div>
+    </div>
 </div>

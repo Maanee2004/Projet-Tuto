@@ -36,12 +36,37 @@ AppAsset::register($this);
         $menuItems[] = ['label' => 'Connexion', 'url' => ['/site/login']];
     } else {
         $menuItems[] = ['label' => 'Accueil', 'url' => ['/site/index']];
+        
+        // Menu pour les administrateurs
+        if (Yii::$app->user->identity->role === 'admin') {
+            $menuItems[] = ['label' => 'Utilisateurs', 'url' => ['/user/index']];
+            $menuItems[] = ['label' => 'Étudiants', 'url' => ['/etudiant/index']];
+            $menuItems[] = ['label' => 'Enseignants', 'url' => ['/enseignant/index']];
+            $menuItems[] = ['label' => 'Classes', 'url' => ['/classe/index']];
+            $menuItems[] = ['label' => 'Matières', 'url' => ['/matiere/index']];
+            $menuItems[] = ['label' => 'Emploi du Temps', 'url' => ['/emploi-du-temps/index']];
+            $menuItems[] = ['label' => 'Préinscriptions', 'url' => ['/preinscription/index']];
+            $menuItems[] = ['label' => 'Inscriptions', 'url' => ['/inscription/index']];
+            $menuItems[] = ['label' => 'Paiements', 'url' => ['/paiement/index']];
+            $menuItems[] = ['label' => 'Évaluations', 'url' => ['/evaluation/index']];
+        }
+        
+        // Menu pour les enseignants
+        if (Yii::$app->user->identity->role === 'enseignant') {
+            $menuItems[] = ['label' => 'Enregistrer Présences', 'url' => ['/presence/enregistrer']];
+            $menuItems[] = ['label' => 'Emploi du Temps', 'url' => ['/emploi-du-temps/index']];
+            $menuItems[] = ['label' => 'Évaluations', 'url' => ['/evaluation/index']];
+        }
+        
+        // Menu commun
         $menuItems[] = ['label' => 'Présences', 'url' => ['/presence/index']];
         $menuItems[] = ['label' => 'Absences', 'url' => ['/absence/index']];
         $menuItems[] = ['label' => 'Statistiques', 'url' => ['/statistique/index']];
         
-        if (Yii::$app->user->identity->role === 'enseignant') {
-            $menuItems[] = ['label' => 'Enregistrer Présences', 'url' => ['/presence/enregistrer']];
+        // Menu pour étudiants
+        if (Yii::$app->user->identity->role === 'etudiant') {
+            $menuItems[] = ['label' => 'Mon Emploi du Temps', 'url' => ['/emploi-du-temps/index']];
+            $menuItems[] = ['label' => 'Mes Notes', 'url' => ['/evaluation/index']];
         }
         
         $menuItems[] = '<li class="nav-item">'
@@ -87,7 +112,7 @@ AppAsset::register($this);
 
 <footer class="footer">
     <div class="container">
-        <p class="pull-left">&copy; Gestion des Présences <?= date('Y') ?></p>
+        <p class="pull-left">&copy; Gestion Universitaire <?= date('Y') ?></p>
     </div>
 </footer>
 

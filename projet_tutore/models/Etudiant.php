@@ -13,6 +13,7 @@ use yii\db\ActiveRecord;
  * @property string $nom
  * @property string $prenom
  * @property string $numero_etudiant
+ * @property string $matricule
  * @property int $classe_id
  * @property string $date_naissance
  * @property string $email
@@ -38,10 +39,11 @@ class Etudiant extends ActiveRecord
             [['user_id', 'classe_id'], 'integer'],
             [['date_naissance'], 'safe'],
             [['nom', 'prenom'], 'string', 'max' => 100],
-            [['numero_etudiant'], 'string', 'max' => 50],
+            [['numero_etudiant', 'matricule'], 'string', 'max' => 50],
             [['email'], 'email'],
             [['telephone'], 'string', 'max' => 20],
             [['numero_etudiant'], 'unique'],
+            [['matricule'], 'unique'],
             [['classe_id'], 'exist', 'skipOnError' => true, 'targetClass' => Classe::class, 'targetAttribute' => ['classe_id' => 'id']],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
         ];
@@ -95,6 +97,30 @@ class Etudiant extends ActiveRecord
     public function getAbsences()
     {
         return $this->hasMany(Absence::class, ['etudiant_id' => 'id']);
+    }
+
+    /**
+     * Relation avec Preinscription
+     */
+    public function getPreinscriptions()
+    {
+        return $this->hasMany(Preinscription::class, ['etudiant_id' => 'id']);
+    }
+
+    /**
+     * Relation avec Inscription
+     */
+    public function getInscription()
+    {
+        return $this->hasOne(Inscription::class, ['etudiant_id' => 'id']);
+    }
+
+    /**
+     * Relation avec Evaluation
+     */
+    public function getEvaluations()
+    {
+        return $this->hasMany(Evaluation::class, ['etudiant_id' => 'id']);
     }
 
     /**
