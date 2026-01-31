@@ -1,0 +1,74 @@
+html,
+body {
+    height: 100%;
+}
+
+.wrap {
+    min-height: 100%;
+    height: auto;
+    margin: 0 auto -60px;
+    padding: 0 0 60px;
+}
+
+.wrap > .container {
+    padding: 70px 15px 20px;
+}
+
+.footer {
+    height: 60px;
+    background-color: #f5f5f5;
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+}
+
+.not-set {
+    color: #c55;
+    font-style: italic;
+}
+
+/* add sorting icons to gridview sortable columns */
+.asc:after {
+    content: ' ▲';
+}
+
+.desc:after {
+    content: ' ▼';
+}
+
+.sort-numerical a:after {
+    content: ' ↕';
+}
+
+.sort-ordinal a:after {
+    content: ' ↕';
+}
+
+.hint-block {
+    display: block;
+    margin-top: 5px;
+    color: #999;
+}
+
+.error-summary {
+    color: #a94442;
+    background: #fdf2f2;
+    border-left: 3px solid #eed3d7;
+    padding: 10px 20px;
+    margin: 0 0 15px 0;
+}
+
+/* align the logout "link" (button in form) of the navbar */
+.nav li > form > button.logout {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.5);
+    padding: 0.5rem 1rem;
+}
+
+.nav li > form > button.logout:hover {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.nav li > form > button.logout:focus {
+    outline: none;
+}

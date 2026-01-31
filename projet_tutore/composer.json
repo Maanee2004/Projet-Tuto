@@ -1,0 +1,33 @@
+{
+    "name": "projet-tutore/gestion-presences",
+    "description": "Module de gestion des présences et absences avec Yii Framework",
+    "type": "project",
+    "require": {
+        "php": ">=7.4.0",
+        "yiisoft/yii2": "~2.0.0",
+        "yiisoft/yii2-bootstrap4": "~2.0.0",
+        "yiisoft/yii2-faker": "*",
+        "yiisoft/yii2-authclient": "~2.1.0",
+        "yiisoft/yii2-swiftmailer": "^2.1"
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://asset-packagist.org"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "app\\": ""
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "yiisoft/yii2-composer": true
+        }
+    },
+    "require-dev": {
+        "yiisoft/yii2-debug": "^2.1",
+        "yiisoft/yii2-gii": "^2.2"
+    }
+}
